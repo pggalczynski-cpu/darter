@@ -2,8 +2,6 @@
 # Na iPhonie: otwórz adres w Safari → Udostępnij → „Do ekranu początkowego”.
 name: Strona PWA – GitHub Pages
 on:
-  push:
-    branches: [main, master]
   workflow_dispatch:
 permissions:
   contents: read
@@ -19,7 +17,7 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - uses: actions/configure-pages@v5
         with:
           enablement: true
