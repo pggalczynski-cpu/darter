@@ -1,0 +1,40 @@
+# Buduje NIEPODPISANY plik iOS (Darter-unsigned.ipa). Uruchamiasz ręcznie: Actions → „iOS – zbuduj IPA” → Run workflow.
+# Żeby zainstalować go na iPhonie, trzeba go podpisać własnym Apple ID, np. programem Sideloadly (patrz README).
+name: iOS – zbuduj IPA (niepodpisany)
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Wybierz najnowszy Xcode
+        run: |
+          X=$(ls -d /Applications/Xcode_*.app 2>/dev/null | sort -V | tail -1)
+          if [ -n "$X" ]; then sudo xcode-select -s "$X"; fi
+          xcodebuild -version
+      - run: npm ci
+      - run: npx cap add ios
+      - run: npx capacitor-assets generate --ios --iconBackgroundColor '#0c1d16' --iconBackgroundColorDark '#0c1d16' --splashBackgroundColor '#0c1d16' --splashBackgroundColorDark '#0c1d16'
+      - run: npx cap sync ios
+      - name: xcodebuild archive (bez podpisu)
+        run: |
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release \
+            -sdk iphoneos -destination 'generic/platform=iOS' -archivePath build/App.xcarchive \
+            archive CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY=""
+          mkdir -p Payload && cp -R build/App.xcarchive/Products/Applications/App.app Payload/
+          zip -qry Darter-unsigned.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Darter-ios
+          path: Darter-unsigned.ipa
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: najnowsza
+          name: Darter – najnowsza wersja
+          files: Darter-unsigned.ipa

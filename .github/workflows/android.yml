@@ -1,0 +1,41 @@
+# Buduje plik instalacyjny Androida (Darter.apk) przy każdej zmianie w repozytorium.
+# Gotowy plik pojawia się w zakładce Releases jako „Darter – najnowsza wersja”.
+name: Android – zbuduj APK
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: android-actions/setup-android@v3
+      - run: npm ci
+      - run: npx cap add android
+      - run: npx capacitor-assets generate --android --iconBackgroundColor '#0c1d16' --iconBackgroundColorDark '#0c1d16' --splashBackgroundColor '#0c1d16' --splashBackgroundColorDark '#0c1d16'
+      - run: node scripts/patch-android.js
+      - run: npx cap sync android
+      - name: Gradle – assembleDebug
+        run: cd android && chmod +x gradlew && ./gradlew assembleDebug --no-daemon
+      - run: cp android/app/build/outputs/apk/debug/app-debug.apk Darter.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Darter-android
+          path: Darter.apk
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: najnowsza
+          name: Darter – najnowsza wersja
+          body: Pobierz Darter.apk na telefon z Androidem i otwórz, żeby zainstalować.
+          files: Darter.apk
+          make_latest: true
