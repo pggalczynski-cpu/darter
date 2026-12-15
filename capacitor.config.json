@@ -1,0 +1,12 @@
+{
+  "appId": "pl.darter.app",
+  "appName": "Darter",
+  "webDir": "www",
+  "backgroundColor": "#0c1d16",
+  "ios": { "contentInset": "never", "backgroundColor": "#0c1d16" },
+  "android": { "backgroundColor": "#0c1d16" },
+  "plugins": {
+    "SplashScreen": { "launchShowDuration": 800, "backgroundColor": "#0c1d16", "showSpinner": false },
+    "StatusBar": { "style": "DARK", "backgroundColor": "#12291f", "overlaysWebView": false }
+  }
+}
