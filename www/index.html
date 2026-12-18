@@ -31,7 +31,7 @@ input{font:16px Barlow,system-ui,sans-serif;color:var(--ink);background:var(--bg
 
 <style>
 .top{display:flex;align-items:center;gap:10px;padding:10px 16px;background:var(--s1);border-bottom:1px solid var(--ln);position:sticky;top:0;z-index:20}
-.top h1{font-size:28px;letter-spacing:.3px}.top h1 b{color:var(--red)}
+.top h1{font-size:28px;letter-spacing:.3px;display:flex;align-items:center;gap:8px}.lgm svg{display:block;border-radius:8px}.top h1 b{color:var(--red)}
 .sync{margin-left:auto;font-size:13px;color:var(--mut);display:flex;align-items:center;gap:6px}
 .sync i{width:8px;height:8px;border-radius:50%;background:var(--mut)}.sync.on i{background:var(--grn)}
 main{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
@@ -61,7 +61,7 @@ main{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 .setup{display:grid;gap:18px;padding:18px 0}
 @media(min-width:760px){.setup{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:36px}}
 .sbrd{display:flex;justify-content:center}
-.sbrd svg{width:min(56vw,420px);height:auto;filter:drop-shadow(0 18px 30px rgba(0,0,0,.45))}
+.sbrd{position:relative}.sbrd::before{content:'';position:absolute;inset:8% 12%;background:radial-gradient(circle,rgba(242,193,78,.16),transparent 65%);filter:blur(10px)}.sbrd svg{position:relative;width:min(66vw,440px);height:auto;filter:drop-shadow(0 18px 30px rgba(0,0,0,.45))}
 .sform h2{font-size:44px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
 .chip{min-height:44px;padding:0 14px;border-radius:22px;background:var(--s1);border:2px solid var(--ln);font-weight:600;display:inline-flex;align-items:center;gap:8px}
@@ -77,7 +77,7 @@ main{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 .seg button.on{background:var(--ink);color:var(--bg)}
 .sform{padding-bottom:24px}
 .go{margin-top:22px;width:100%;min-height:58px;border-radius:14px;background:var(--red);font:700 26px 'Barlow Condensed',sans-serif;color:#fff;position:sticky;bottom:calc(68px + env(safe-area-inset-bottom));box-shadow:0 8px 24px rgba(0,0,0,.5);z-index:5}
-.go:disabled{opacity:.4}
+.go:disabled{background:var(--s2);color:var(--mut);font-size:20px;box-shadow:0 8px 24px rgba(0,0,0,.5)}
 .bnum text{fill:var(--ink);font:600 19px 'Barlow Condensed',sans-serif;text-anchor:middle;dominant-baseline:central}
 </style>
 
@@ -139,6 +139,21 @@ main{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 .crt i.k3{display:inline-grid;place-items:center;width:26px;height:26px;border:2.5px solid currentColor;border-radius:50%;font-size:16px}
 .crb .sl em{background:var(--s1)}.crb{margin-top:8px;font-size:14px;color:var(--mut)}.crb b{color:var(--pc)}
 .gt{margin-top:4px}
+.ghead button.camon{background:var(--red);border-color:var(--red);color:#fff}
+.campanel{margin:2px 0 8px}
+.camview{position:relative;border-radius:12px;overflow:hidden;background:#000;border:1px solid var(--ln)}
+.camview video{display:block;width:100%;height:auto;max-height:42vh;object-fit:contain}
+.camview canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.camhint{position:absolute;left:6px;right:6px;bottom:6px;background:rgba(6,14,10,.85);border-radius:8px;padding:6px 8px;font-size:13px;line-height:1.35}
+.camhint:empty{display:none}.camhint button{margin-left:6px;padding:4px 10px;border-radius:7px;background:var(--gold);color:#1b1405;font-weight:600;font-size:13px}
+.camrow{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:6px;font-size:13px}.camrow span{flex:1 1 100%}
+.camrow button{min-height:36px;padding:0 10px;border:1px solid var(--ln);border-radius:8px;font-size:13px;background:var(--s1)}
+.campro{display:flex;gap:6px;align-items:center;margin-top:6px;position:relative;background:var(--s2);border:1px solid #29b6ff;border-radius:12px;padding:6px 8px;overflow:hidden}
+.campro .cpc{min-height:44px;padding:0 12px;border-radius:9px;background:var(--s1);border:1px solid var(--ln);font:700 20px 'Barlow Condensed',sans-serif;display:flex;gap:5px;align-items:baseline}
+.campro .cpc.main{background:#29b6ff;color:#04121a;border-color:#29b6ff;font-size:24px}.campro .cpc small{font:500 12px Barlow,sans-serif;opacity:.8}
+.campro .cpx{margin-left:auto;min-width:44px;min-height:44px;border-radius:9px;background:var(--s1);border:1px solid var(--ln);font-size:18px}
+.campro .cpt{position:absolute;left:0;bottom:0;height:3px;background:#29b6ff;animation:cpt 2.5s linear forwards}
+@keyframes cpt{from{width:100%}to{width:0}}
 .quick{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
 .quick button{height:42px;border-radius:10px;background:#3a1418;border:1px solid var(--red);color:#ffd9dc;font:700 20px 'Barlow Condensed',sans-serif}
 .quick.q3{grid-template-columns:1.4fr 1.2fr 1fr}.quick.q3 button{font-size:17px}
@@ -896,7 +911,7 @@ function setupHTML(){
   const calcP=su.p.find(id=>!/^bot/.test(id)),CT=calcP?calcTier(calcP):{t:0,why:'pierwsza sesja'},ctier=su.ctl==null||su.ctl=='auto'?CT.t:+su.ctl;
   const seg=(o,vals)=>`<div class="seg" data-o="${o}">${vals.map(([v,l])=>`<button type="button" data-v="${v}" class="${String(su[o])==String(v)?'on':''}">${l}</button>`).join('')}</div>`;
   return`<div class="setup">
-  <div class="sbrd">${boardSVG(classic)}</div>
+  <div class="sbrd">${heroSVG()}</div>
   <div class="sform">
     <h2>Nowa gra</h2>
     ${(()=>{const h=su.p.find(id=>!/^bot/.test(id));if(!h)return'';const C=computeAll(S.pl,S.m),A=C.P[h];return A?`<p class="mut" style="margin:6px 0 2px;font-size:14px">Gracz: <b style="color:var(--ink)">${esc(pById(h).name)}</b></p>`+goalsHTML(A,1):''})()}
@@ -941,7 +956,8 @@ function rGame(){
   }
   const m=S.cur;
   if(m.g=='calc')return rCalcUI(el,m);
-  el.innerHTML=`<div class="ghead"><span class="gi"><b>${(m.g||'x01')=='x01'?m.mode+'</b> · do '+m.legs:GN[m.g]+'</b>'} · <span id="legno"></span></span><button id="snd" style="margin-left:auto">${SNDL[SND]}</button><button id="quit" style="margin-left:0">Przerwij</button></div>
+  el.innerHTML=`<div class="ghead"><span class="gi"><b>${(m.g||'x01')=='x01'?m.mode+'</b> · do '+m.legs:GN[m.g]+'</b>'} · <span id="legno"></span></span><button id="camb" style="margin-left:auto" class="${CAMR.on?'camon':''}">Kamera</button><button id="snd" style="margin-left:0">${SNDL[SND]}</button><button id="quit" style="margin-left:0">Przerwij</button></div>
+  <div id="camslot"></div>
   <div class="gwrap"><div><div id="sb" class="sb p${m.pl.length}"></div><div class="hint" id="hint"></div></div>
   <div class="pad" id="pad" data-m="1">
     <div class="mods">${[[1,'Pojedyncza'],[2,'Podwójna'],[3,'Potrójna']].map(([v,l])=>`<button data-m="${v}">${l}</button>`).join('')}</div>
@@ -950,6 +966,8 @@ function rGame(){
       <button data-k="25" class="sp">25</button><button data-k="bull" class="sp bull">Bull</button><button data-k="miss" class="sp">Pudło</button><button data-k="undo" class="sp und" style="grid-column:span 2">Cofnij</button></div>
   </div></div>`;
   el.querySelector('.mods').onclick=e=>{const b=e.target.closest('button');if(!b)return;const v=+b.dataset.m;mod=mod==v&&v!=1?1:v;paintMods()};
+  $('#camb').onclick=()=>{if(CAMR.on)camStop();else camStart()};
+  if(CAMR.on)camMount();else if(CAPN&&LS.get('dt.camon',0))camStart();
   el.querySelector('.quick').onclick=e=>{const b=e.target.closest('[data-q]');if(!b)return;ac();mod=1;addDart(+b.dataset.q)};
   {const keys=el.querySelector('.keys');let lpT=0;
     keys.addEventListener('pointerdown',e=>{const b=e.target.closest('.num');if(!b)return;LPF=false;clearTimeout(lpT);lpT=setTimeout(()=>{LPF=true;ac();b.classList.add('lp');setTimeout(()=>b.classList.remove('lp'),300);mod=1;addDart(+b.dataset.k*4+3)},420)});
@@ -968,7 +986,7 @@ function rGame(){
   $('#quit').onclick=()=>{
     const box=modal(`<h2>Przerwać mecz?</h2><p class="mut">Przerwany mecz nie trafi do statystyk ani punktów.</p><div class="mrow"><button class="btn" id="mq-n">Gramy dalej</button><button class="btn pri" id="mq-y">Przerwij</button></div>`);
     box.querySelector('#mq-n').onclick=closeModal;
-    box.querySelector('#mq-y').onclick=()=>{clearTimeout(botT);botT=0;S.cur=null;saveAll();closeModal();rGame()};
+    box.querySelector('#mq-y').onclick=()=>{clearTimeout(botT);botT=0;camStop(1);S.cur=null;saveAll();closeModal();rGame()};
   };
   update();
 }
@@ -1073,10 +1091,12 @@ function update(){
   else if(rem<=170){const p3=best(rem,3);h.innerHTML=`<span>${left<3&&p3?`W tej kolejce się nie zamknie (${left} ${plr(left,'lotka','lotki','lotek')}). Ustaw sobie podwójną.`:'Brak zamknięcia w trzech lotkach, ustaw sobie wynik.'}</span>`}
   else h.innerHTML=`<span>Lotka ${4-left} z 3 · do zamknięcia brakuje ${rem-170}</span>`;
 }
-function addDart(c){
+function addDart(c,fromCam){
+  if(!fromCam&&CAMR.pend)camCancel();
   const m=S.cur;if(!m)return;const before=replay(m);m.d.push(c);const st=replay(m);mod=1;LS.set('dt.cur',S.cur);sounds(m,before,st,c);
   st.ev.slice(before.ev.length).filter(e=>!pById(m.pl[e.p]).bot).forEach((e,j)=>toast('+'+e.x+' XP',e.label,pById(m.pl[e.p]).col,j));
   st.visits.slice(before.visits.length).forEach(v=>{if(m.g&&m.g!='x01'){if(v.half)cele('½','Połowa!','sm');else if(v.minus)cele('−'+v.minus,'nic nie wpadło','sm');else if(m.g=='bob'&&v.hits>=2)cele('+'+v.pts,v.hits+' trafienia','sm');else if(m.g=='cr'&&v.hits>=6)cele(String(v.hits),'trafień w kolejce','sm');return}if(v.score==180)cele('180','Maksimum!');else if(v.score>=100)cele(String(v.score),'',' sm')});
+  if(fromCam&&st.visits.length==before.visits.length&&!st.over)say(dartWords(c));
   if(st.over)return finish();
   if(st.legs.length>before.legs.length){const L=st.legs[st.legs.length-1];cele('Leg dla '+pById(m.pl[L.w]).name,'Zamknięcie '+L.co+' na '+dn(L.last),'lg')}
   update();
@@ -1117,7 +1137,7 @@ function updateG(m,st){
 }
 function undo(){const m=S.cur;if(!m||!m.d.length)return;clearTimeout(botT);botT=0;let st=replay(m);while(m.d.length){const w=st.who[m.d.length-1];m.d.pop();if(!pById(m.pl[w]).bot)break;st=replay(m)}mod=1;LS.set('dt.cur',S.cur);update()}
 function finish(){
-  clearInterval(CTM);
+  clearInterval(CTM);if(CAMR.pend)camCancel();CAMR.old=null;
   const m=S.cur,pre=computeAll(S.pl,S.m).P;m.end=Date.now();S.m.push(m);S.cur=null;saveAll();cloudPutMatch(m);
   const C=computeAll(S.pl,S.m),st=rep(m),w=st.win;let lvlUp=false;
   const rows=m.pl.map((id,i)=>{
@@ -1149,6 +1169,243 @@ function calHTML(A){
   for(let c=0;c<12;c++)for(let r=0;r<7;r++){const d=start+c*7+r,n=A.T.cal[d]||0;cells+=`<i class="l${d>today?'x':n>=4?3:n>=2?2:n?1:0}" style="grid-column:${c+1};grid-row:${r+1}" title="${n}"></i>`}
   return`<div class="card"><h3>Kalendarz gry</h3><p class="mut">Ostatnie 12 tygodni: ciemne pole to dzień bez gry, jaśniejsze to więcej gier i ćwiczeń. Najdłuższa seria: <b style="color:var(--ink)">${A.T.bestS} ${plr(A.T.bestS,'dzień','dni','dni')}</b>.</p><div class="cal">${cells}</div><div class="cald"><span>12 tyg. temu</span><span>dziś</span></div></div>`;
 }
+/*CAM-CORE-START*/
+// Darter – rozpoznawanie lotek z jednej kamery.
+// Obraz w skali szarości W×H. Plansza: milimetry, środek tarczy (0,0), oś y w górę.
+const CAM_NUMS=[20,1,18,4,13,6,10,15,2,17,3,19,7,16,8,11,14,9,12,5];
+const CAL_PTS=[[0,170],[170,0],[0,-170],[-170,0]]; // zewnętrzna krawędź podwójnej: 20 (góra), 6 (prawo), 3 (dół), 11 (lewo)
+function camSolve(A,b){const n=b.length;for(let i=0;i<n;i++){let p=i;for(let r=i+1;r<n;r++)if(Math.abs(A[r][i])>Math.abs(A[p][i]))p=r;[A[i],A[p]]=[A[p],A[i]];[b[i],b[p]]=[b[p],b[i]];const d=A[i][i];if(Math.abs(d)<1e-12)return null;for(let r=0;r<n;r++){if(r==i)continue;const f=A[r][i]/d;if(!f)continue;for(let c=i;c<n;c++)A[r][c]-=f*A[i][c];b[r]-=f*b[i]}}return b.map((v,i)=>v/A[i][i])}
+function camHomog(src,dst){const A=[],b=[];for(let i=0;i<4;i++){const[x,y]=src[i],[u,v]=dst[i];A.push([x,y,1,0,0,0,-u*x,-u*y]);b.push(u);A.push([0,0,0,x,y,1,-v*x,-v*y]);b.push(v)}const h=camSolve(A,b);return h?[...h,1]:null}
+function camApply(H,x,y){const w=H[6]*x+H[7]*y+H[8];return[(H[0]*x+H[1]*y+H[2])/w,(H[3]*x+H[4]*y+H[5])/w]}
+function camInv(m){const[a,b,c,d,e,f,g,h,i]=m,A=e*i-f*h,B=-(d*i-f*g),C=d*h-e*g,det=a*A+b*B+c*C;return[A/det,-(b*i-c*h)/det,(b*f-c*e)/det,B/det,(a*i-c*g)/det,-(a*f-c*d)/det,C/det,-(a*h-b*g)/det,(a*e-b*d)/det]}
+function camCode(x,y){const r=Math.hypot(x,y);if(r>170)return 0;if(r<=6.35)return 102;if(r<=15.9)return 101;const th=Math.atan2(y,x)*180/Math.PI;let k=Math.round((90-th)/18);k=((k%20)+20)%20;const n=CAM_NUMS[k];return n*4+(r<=99?1:r<=107?3:r<=162?1:2)}
+// Kalibracja: punkty kliknięte na obrazie → homografia obraz→plansza i plansza→obraz, maska obszaru tarczy
+function camPose(Hb,W,H){const cx=W/2,cy=H/2,h=[0,1,2].map(c=>[Hb[c],Hb[3+c],Hb[6+c]]);
+  const a=h.map(v=>v[0]-cx*v[2]),b=h.map(v=>v[1]-cy*v[2]),c=h.map(v=>v[2]);
+  let f2=-(a[0]*a[1]+b[0]*b[1])/(c[0]*c[1]);if(!(f2>0)||!isFinite(f2)){f2=(a[0]**2+b[0]**2-a[1]**2-b[1]**2)/(c[1]**2-c[0]**2)}
+  let f=Math.sqrt(f2);if(!(f>W*0.4&&f<W*4))f=W*0.85;
+  const col=k=>[a[k]/f,b[k]/f,c[k]],r1=col(0),r2=col(1),n1=Math.hypot(...r1),n2=Math.hypot(...r2),lam=2/(n1+n2);
+  let R1=r1.map(v=>v*lam),R2=r2.map(v=>v*lam),T=col(2).map(v=>v*lam);
+  if(T[2]<0){R1=R1.map(v=>-v);R2=R2.map(v=>-v);T=T.map(v=>-v)}
+  const R3=[R1[1]*R2[2]-R1[2]*R2[1],R1[2]*R2[0]-R1[0]*R2[2],R1[0]*R2[1]-R1[1]*R2[0]];
+  // kamera musi być po stronie +z tarczy (tam, gdzie wystają lotki)
+  const Cz=-(R1[2]*T[0]+R2[2]*T[1]+R3[2]*T[2]);const s3=Cz<0?-1:1;const R3s=R3.map(v=>v*s3);
+  const P=(x,y,z)=>{const X=R1[0]*x+R2[0]*y+R3s[0]*z+T[0],Y=R1[1]*x+R2[1]*y+R3s[1]*z+T[1],Z=R1[2]*x+R2[2]*y+R3s[2]*z+T[2];return[f*X/Z+cx,f*Y/Z+cy]};
+  return{f,P}}
+// gdzie na obrazie powinna kończyć się lotka wbita w punkt (x,y) tarczy
+const DART_DIR=[0,0.17,0.985],DART_LEN=128;
+function camExpect(cal,bx,by){const a=cal.pose.P(bx,by,0),b=cal.pose.P(bx+DART_DIR[0]*DART_LEN,by+DART_DIR[1]*DART_LEN,DART_DIR[2]*DART_LEN);const dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy);return{L,u:[dx/L,dy/L]}}
+function camCalib(imgPts,W,H){const Hi=camHomog(imgPts,CAL_PTS);if(!Hi)return null;const Hb=camInv(Hi);const mask=new Uint8Array(W*H);
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const[bx,by]=camApply(Hi,x,y);if(Math.hypot(bx,by)<=235)mask[y*W+x]=1}
+  const p=camApply(Hb,0,0),q=camApply(Hb,0,10);const pxmm=Math.hypot(q[0]-p[0],q[1]-p[1])/10;return{Hi,Hb,mask,W,H,pxmm,pts:imgPts,pose:camPose(Hb,W,H)}}
+// Różnica dwóch klatek → maska zmienionych pikseli (próg adaptacyjny do szumu)
+function camDiff(a,b,cal){const{W,H,mask}=cal,n=W*H;const dd=i=>{const k=i*3;return Math.abs(a[k]-b[k])+Math.abs(a[k+1]-b[k+1])+Math.abs(a[k+2]-b[k+2])};let s=0,c=0;for(let i=0;i<n;i+=7)if(mask[i]){s+=dd(i);c++}
+  const T=Math.max(30,(s/Math.max(1,c))*3+18),d=new Uint8Array(n);let cnt=0;
+  for(let i=0;i<n;i++)if(mask[i]&&dd(i)>T){d[i]=1;cnt++}
+  // usuń pojedyncze piksele szumu
+  const o=new Uint8Array(n);for(let y=1;y<H-1;y++)for(let x=1;x<W-1;x++){const i=y*W+x;if(!d[i])continue;const nb=d[i-1]+d[i+1]+d[i-W]+d[i+W]+d[i-W-1]+d[i-W+1]+d[i+W-1]+d[i+W+1];if(nb>=2)o[i]=1}
+  let k=0;for(let i=0;i<n;i++)k+=o[i];return{m:o,cnt:k,T}}
+function camComps(m,W,H,minSz){const lab=new Int32Array(W*H).fill(-1),out=[];const st=[];
+  for(let i=0;i<W*H;i++){if(!m[i]||lab[i]>=0)continue;const id=out.length,px=[];st.push(i);lab[i]=id;
+    while(st.length){const j=st.pop();px.push(j);const x=j%W,y=(j-x)/W;for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const xx=x+dx,yy=y+dy;if(xx<0||yy<0||xx>=W||yy>=H)continue;const q=yy*W+xx;if(m[q]&&lab[q]<0){lab[q]=id;st.push(q)}}}
+    out.push(px)}
+  return out.filter(p=>p.length>=minSz).sort((a,b)=>b.length-a.length)}
+function camPCA(px,W){let mx=0,my=0;for(const j of px){mx+=j%W;my+=(j-j%W)/W}mx/=px.length;my/=px.length;let a=0,b=0,c=0;for(const j of px){const x=j%W-mx,y=(j-j%W)/W-my;a+=x*x;b+=x*y;c+=y*y}
+  const th=0.5*Math.atan2(2*b,a-c);return{cx:mx,cy:my,ex:Math.cos(th),ey:Math.sin(th),el:(a+c)/px.length}}
+// Główna analiza nowej lotki: prev = obraz przed rzutem, cur = po rzucie, old = maska lotek już wbitych w tej kolejce
+function camAnalyze(prev,cur,cal,old,sess){
+  const{W,H}=cal,D=camDiff(prev,cur,cal);let area=0;for(let i=0;i<W*H;i++)area+=cal.mask[i];
+  if(D.cnt<Math.max(10,cal.pxmm*cal.pxmm*18))return{kind:'none',cnt:D.cnt};
+  if(D.cnt>area*0.12)return{kind:'big',cnt:D.cnt};
+  const comps=camComps(D.m,W,H,3);if(!comps.length)return{kind:'none',cnt:D.cnt};
+  // kierunek „grot → pióra” z geometrii kamery, liczony przy środku największego kawałka
+  const c0=camPCA(comps[0],W),b0=camApply(cal.Hi,c0.cx,c0.cy),E0=camExpect(cal,b0[0],b0[1]);
+  // łącz kawałki leżące na linii lotki (lotka przecięta przez inną)
+  let px=comps[0].slice();
+  for(let k=1;k<comps.length;k++){const q=camPCA(comps[k],W);const dx=q.cx-c0.cx,dy=q.cy-c0.cy,perp=Math.abs(dx*E0.u[1]-dy*E0.u[0]),along=Math.abs(dx*E0.u[0]+dy*E0.u[1]);if(perp<E0.L*0.18+3&&along<E0.L*1.15)px=px.concat(comps[k])}
+  const P=camPCA(px,W);
+  // oś: z obrazu, gdy kawałek jest wydłużony; inaczej z geometrii
+  let ax=[P.ex,P.ey];if(ax[0]*E0.u[0]+ax[1]*E0.u[1]<0)ax=[-ax[0],-ax[1]];
+  const {el}=P;let lam1=0,lam2=0;{let a=0,b=0,c=0;for(const j of px){const x=j%W-P.cx,y=(j-j%W)/W-P.cy;a+=x*x;b+=x*y;c+=y*y}a/=px.length;b/=px.length;c/=px.length;const tr=a+c,dt=Math.sqrt(Math.max(0,(a-c)**2/4+b*b));lam1=tr/2+dt;lam2=tr/2-dt}
+  const elong=lam1/Math.max(0.3,lam2);const cosA=ax[0]*E0.u[0]+ax[1]*E0.u[1];
+  if(elong<4||cosA<0.8){const w=elong<4?0.85:0.5;ax=[E0.u[0]*w+ax[0]*(1-w),E0.u[1]*w+ax[1]*(1-w)];const n=Math.hypot(...ax);ax=[ax[0]/n,ax[1]/n]}
+  // rzut pikseli na oś: t mniejsze = bliżej grota
+  let tmin=1e9,tmax=-1e9;const T=new Float32Array(px.length),Q=new Float32Array(px.length);
+  px.forEach((j,i)=>{const x=j%W-P.cx,y=(j-j%W)/W-P.cy;T[i]=x*ax[0]+y*ax[1];Q[i]=-x*ax[1]+y*ax[0];if(T[i]<tmin)tmin=T[i];if(T[i]>tmax)tmax=T[i]});
+  const L=tmax-tmin;
+  // najbliższy grotu koniec: środek pikseli w pierwszych 1.5 px
+  let sx=0,sy=0,sn=0;px.forEach((j,i)=>{if(T[i]<tmin+1.5){sx+=j%W;sy+=(j-j%W)/W;sn++}});
+  const near=[sx/sn,sy/sn];
+  // koniec piór (najdalszy punkt na osi)
+  let fx=0,fy=0,fn=0;px.forEach((j,i)=>{if(T[i]>tmax-2){fx+=j%W;fy+=(j-j%W)/W;fn++}});
+  const far=[P.cx+ax[0]*tmax+(fx/fn-(P.cx+ax[0]*tmax))*0.3,P.cy+ax[1]*tmax+(fy/fn-(P.cy+ax[1]*tmax))*0.3];
+  // oczekiwana długość lotki w tym miejscu (iteracyjnie, bo zależy od położenia grota)
+  let tipF=[far[0]-ax[0]*E0.L,far[1]-ax[1]*E0.L];for(let it=0;it<3;it++){const bb=camApply(cal.Hi,tipF[0],tipF[1]),E=camExpect(cal,bb[0],bb[1]);tipF=[far[0]-ax[0]*E.L,far[1]-ax[1]*E.L]}
+  const bN=camApply(cal.Hi,near[0],near[1]),EN=camExpect(cal,bN[0],bN[1]);
+  const Lexp=EN.L;let wn=0;px.forEach((_,i)=>{if(T[i]<tmin+3)wn++});const nearW=wn/3,thinW=1.6+Lexp*0.05;
+  // czy przy bliższym końcu siedzi wcześniejsza lotka (grot mógł się za nią schować)?
+  let occ=false;if(old){for(let k=0;k<=Math.ceil(4+Lexp*0.08);k++){const x=Math.round(near[0]-ax[0]*k),y=Math.round(near[1]-ax[1]*k);if(x>=0&&y>=0&&x<W&&y<H&&old[y*W+x]){occ=true;break}}}
+  const full=L>=Lexp*0.85||(nearW<=thinW&&!occ);
+  // kandydaci na położenie grota na odcinku [tipF … near] i trochę za near
+  const cands=[];const gap=Math.max(0,(L<Lexp?Lexp-L:0));
+  const N=24;for(let s=0;s<=N;s++){const off=-Lexp*0.06+(gap+Lexp*0.12)*(s/N);// off = ile px przed widocznym końcem
+    const x=near[0]-ax[0]*off,y=near[1]-ax[1]*off;
+    // waga: blisko oczekiwanej długości lotki
+    const dExp=off-gap;let w=Math.exp(-(dExp*dExp)/(2*Math.max(1.2,Lexp*0.07)**2));
+    if(full)w=Math.exp(-((off-Lexp*0.015)**2)/(2*Math.max(0.9,Lexp*0.03)**2));
+    // „gdyby grot był tutaj, kamera by go zobaczyła”: odcinek między nim a widocznym końcem musi być zasłonięty
+    if(!full&&off>2){let vis=0,tot=0;for(let k=1;k<off;k+=1){const xx=Math.round(near[0]-ax[0]*k),yy=Math.round(near[1]-ax[1]*k);if(xx<0||yy<0||xx>=W||yy>=H)continue;tot++;if(!(old&&dilAt(old,xx,yy,W,H,1))&&!D.m[yy*W+xx])vis++}if(tot)w*=Math.pow(0.82,vis)}
+    for(const pp of[-0.7,0,0.7]){const xx=x-ax[1]*pp,yy=y+ax[0]*pp;const[bx,by]=camApply(cal.Hi,xx,yy);cands.push({c:camCode(bx,by),w:w*(pp?0.5:1),bx,by,x:xx,y:yy})}}
+  const agg={};let tot=0;cands.forEach(c=>{agg[c.c]=(agg[c.c]||0)+c.w;tot+=c.w});
+  const probs=Object.entries(agg).map(([c,w])=>[+c,w/tot]).sort((a,b)=>b[1]-a[1]);
+  const best=cands.reduce((a,b)=>b.w>a.w?b:a);
+  const blob=new Uint8Array(W*H);px.forEach(j=>blob[j]=1);
+  return{kind:'dart',code:probs[0][0],probs,occ:!full,hid:occ,tip:[best.x,best.y],near,far,dir:ax,L,Lexp,bx:best.bx,by:best.by,blob,cnt:D.cnt};
+}
+function dilAt(m,x,y,W,H,r){for(let dy=-r;dy<=r;dy++)for(let dx=-r;dx<=r;dx++){const xx=x+dx,yy=y+dy;if(xx>=0&&yy>=0&&xx<W&&yy<H&&m[yy*W+xx])return true}return false}
+// Po trafieniu: dopisz lotkę do maski kolejki i ucz się długości/kierunku lotek
+function camLearn(sess,res,old,W,H){
+  for(let y=1;y<H-1;y++)for(let x=1;x<W-1;x++){const i=y*W+x;if(res.blob[i]){old[i]=1;old[i-1]=1;old[i+1]=1;old[i-W]=1;old[i+W]=1}}}
+/*CAM-CORE-END*/
+/* ---------- KAMERA: integracja z grą ---------- */
+const CAMR={on:false,stream:null,W:640,H:360,cal:null,ref:null,empty:null,prev:null,old:null,sess:{L:[],dir:null},st:'ready',still:0,busyT:0,pend:null,timer:0,auto:LS.get('dt.camauto',1),calib:null,tick:0,last:null};
+function dartWords(c){if(!c)return'pudło';const n=c>>2,m=c&3;if(n==25)return m==2?'bull':'dwadzieścia pięć';return(m==3?'potrójna ':m==2?'podwójna ':'')+n}
+const CAPN=window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform()?window.Capacitor:null;
+const IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform=='MacIntel'&&navigator.maxTouchPoints>1);
+async function camOpenSettings(){if(!CAPN)return false;try{await CAPN.registerPlugin('NativeSettings').open({optionAndroid:'application_details',optionIOS:'app'});return true}catch(e){return false}}
+function camHelp(reason){
+  const inClaude=window!==window.top;
+  const how=CAPN?`<p>Dotknij przycisku poniżej. Otworzą się ustawienia Dartera w telefonie: wejdź w <b>Uprawnienia</b> (na iPhonie od razu widać przełącznik) i włącz <b>Aparat</b>. Potem wróć do Dartera i dotknij „Spróbuj ponownie”.</p>`
+   :inClaude?`<p>W aplikacji Claude dostęp do aparatu jest zablokowany dla stron takich jak ta. Kamera działa w aplikacji Darter na Androida i w Darterze zainstalowanym ze strony na iPhonie.</p>`
+   :IOS?`<p>Żeby iPhone nie pytał za każdym razem:</p><ol><li>Otwórz <b>Ustawienia</b> telefonu → <b>Safari</b> → <b>Aparat</b> i wybierz <b>Zezwalaj</b>.</li><li>Albo w Safari na tej stronie dotknij <b>aA</b> przy adresie → <b>Ustawienia witryny</b> → <b>Aparat</b> → <b>Zezwalaj</b>.</li></ol><p class="mut">Strona internetowa nie może sama otworzyć ustawień iPhone'a, dlatego trzeba to zrobić ręcznie, ale tylko raz.</p>`
+   :`<p>W Chrome dotknij ikony obok adresu strony → <b>Uprawnienia</b> → <b>Aparat</b> → <b>Zezwalaj</b>. Wtedy telefon nie będzie już pytał.</p>`;
+  const box=modal(`<h2>${reason=='denied'?'Brak dostępu do kamery':'Dostęp do kamery'}</h2>${how}<div class="mrow">${CAPN?'<button class="btn pri" id="ch-set">Otwórz ustawienia</button>':''}${inClaude?'':'<button class="btn" id="ch-re">Spróbuj ponownie</button>'}<button class="btn" id="ch-x">Zamknij</button></div>`);
+  const st=box.querySelector('#ch-set');if(st)st.onclick=async()=>{if(!(await camOpenSettings()))st.textContent='Nie udało się otworzyć ustawień'};
+  const re=box.querySelector('#ch-re');if(re)re.onclick=()=>{closeModal();camStart()};
+  box.querySelector('#ch-x').onclick=closeModal;
+}
+async function camStart(){
+  if(!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia))return camHelp('none');
+  try{if(navigator.permissions&&navigator.permissions.query){const q=await navigator.permissions.query({name:'camera'});if(q.state=='denied')return camHelp('denied')}}catch(e){}
+  try{CAMR.stream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:'environment',width:{ideal:1280},height:{ideal:720}}})}
+  catch(e){return camHelp(e&&e.name=='NotAllowedError'?'denied':'none')}
+  CAMR.on=true;LS.set('dt.camon',1);wake();camMount();
+  const b=$('#camb');if(b)b.classList.add('camon');
+}
+function camStop(keep){CAMR.on=false;if(!keep)LS.set('dt.camon',0);clearInterval(CAMR.tick);if(CAMR.stream)CAMR.stream.getTracks().forEach(t=>t.stop());CAMR.stream=null;CAMR.ref=CAMR.empty=CAMR.prev=null;if(CAMR.pend)camCancel();const sl=$('#camslot');if(sl)sl.innerHTML='';const b=$('#camb');if(b)b.classList.remove('camon')}
+function camMount(){
+  const sl=$('#camslot');if(!sl||!CAMR.stream)return;
+  sl.innerHTML=`<div class="campanel"><div class="camview" id="camview"><video id="camv" playsinline muted autoplay></video><canvas id="camo"></canvas><div class="camhint" id="camhint"></div></div>
+  <div class="camrow"><span id="camst" class="mut">Uruchamiam kamerę…</span><button id="camcal">Kalibruj</button><button id="camemp">Pusta tarcza</button><button id="camauto">${CAMR.auto?'Auto 2,5 s':'Ręcznie'}</button><button id="camset">Uprawnienia</button></div>
+  <div class="campro" id="campro" hidden></div></div>`;
+  const v=$('#camv');v.srcObject=CAMR.stream;v.play().catch(()=>{});
+  v.onloadedmetadata=()=>{const vw=v.videoWidth||1280,vh=v.videoHeight||720;CAMR.W=640;CAMR.H=Math.round(640*vh/vw);CAMR.cv=document.createElement('canvas');CAMR.cv.width=CAMR.W;CAMR.cv.height=CAMR.H;CAMR.cx=CAMR.cv.getContext('2d',{willReadFrequently:true});
+    const sv=LS.get('dt.camcal',null);if(sv&&sv.pts){CAMR.cal=camCalib(sv.pts.map(p=>[p[0]*CAMR.W,p[1]*CAMR.H]),CAMR.W,CAMR.H);camReset(true)}else camCalibStart();
+    clearInterval(CAMR.tick);CAMR.tick=setInterval(camLoop,180)};
+  $('#camcal').onclick=()=>camCalibStart();
+  $('#camset').onclick=()=>{if(CAPN)camOpenSettings();else camHelp('info')};
+  $('#camemp').onclick=()=>{camReset(true);camStatus('Zapamiętano pustą tarczę. Rzucaj.')};
+  $('#camauto').onclick=e=>{CAMR.auto=CAMR.auto?0:1;LS.set('dt.camauto',CAMR.auto);e.target.textContent=CAMR.auto?'Auto 2,5 s':'Ręcznie'};
+  const o=$('#camo');let drag=-1;
+  const pos=e=>{const r=o.getBoundingClientRect();return[(e.clientX-r.left)/r.width*CAMR.W,(e.clientY-r.top)/r.height*CAMR.H]};
+  o.addEventListener('pointerdown',e=>{if(!CAMR.calib)return;const p=pos(e),c=CAMR.calib;
+    if(c.pts.length<4){c.pts.push(p);camCalibStep()}else{let best=-1,bd=1e9;c.pts.forEach((q,i)=>{const d=Math.hypot(q[0]-p[0],q[1]-p[1]);if(d<bd){bd=d;best=i}});if(bd<40){drag=best;o.setPointerCapture(e.pointerId)}}});
+  o.addEventListener('pointermove',e=>{if(drag<0||!CAMR.calib)return;CAMR.calib.pts[drag]=pos(e);camCalibStep()});
+  o.addEventListener('pointerup',()=>{drag=-1});
+}
+const CALN=['20 (góra)','6 (prawo)','3 (dół)','11 (lewo)'];
+function camCalibStart(){CAMR.calib={pts:[]};if(CAMR.pend)camCancel();camCalibStep()}
+function camCalibStep(){const c=CAMR.calib,h=$('#camhint');if(!c)return;
+  if(c.pts.length<4){h.innerHTML=`Kalibracja ${c.pts.length+1}/4: dotknij <b>zewnętrznej krawędzi podwójnej</b> na środku pola <b>${CALN[c.pts.length]}</b>.`;camStatus('Kalibracja');camDraw();return}
+  CAMR.cal=camCalib(c.pts,CAMR.W,CAMR.H);
+  h.innerHTML=`Siatka powinna leżeć na drutach tarczy. Jeśli nie, przeciągnij punkt palcem. <button id="calok">Gotowe</button> <button id="calre">Od nowa</button>`;
+  $('#calok').onclick=()=>{LS.set('dt.camcal',{pts:c.pts.map(p=>[p[0]/CAMR.W,p[1]/CAMR.H])});CAMR.calib=null;h.innerHTML='';camReset(true);camStatus('Gotowe. Wyjmij lotki z tarczy i rzucaj.')};
+  $('#calre').onclick=()=>camCalibStart();camDraw()}
+function camGrab(){const{cx,W,H}=CAMR;if(!cx)return null;cx.drawImage($('#camv'),0,0,W,H);const d=cx.getImageData(0,0,W,H).data,o=new Uint8Array(W*H*3);for(let i=0,j=0;i<d.length;i+=4,j+=3){o[j]=d[i];o[j+1]=d[i+1];o[j+2]=d[i+2]}return o}
+function camQuick(a,b){const{cal}=CAMR,n=CAMR.W*CAMR.H;let c=0,t=0;for(let i=0;i<n;i+=3){if(!cal.mask[i])continue;t++;const k=i*3;if(Math.abs(a[k]-b[k])+Math.abs(a[k+1]-b[k+1])+Math.abs(a[k+2]-b[k+2])>45)c++}return c/Math.max(1,t)}
+function camReset(empty){const f=camGrab();if(!f)return;CAMR.ref=f;CAMR.prev=f;if(empty){CAMR.empty=f;CAMR.old=new Uint8Array(CAMR.W*CAMR.H);CAMR.last=[]}CAMR.st='ready';CAMR.still=0;camDraw()}
+function camStatus(t){const e=$('#camst');if(e)e.textContent=t}
+function camLoop(){
+  if(!CAMR.on||!$('#camv')){clearInterval(CAMR.tick);return}
+  if(CAMR.calib||!CAMR.cal){camDraw();return}
+  const cur=camGrab();if(!cur)return;if(!CAMR.ref){camReset(true);return}
+  const m=S.cur,st=m?replay(m):null,botTurn=st&&!st.over&&pById(m.pl[st.cur]).bot;
+  const dRef=camQuick(CAMR.ref,cur),dPrev=camQuick(CAMR.prev,cur);CAMR.prev=cur;
+  const settled=dPrev<0.0015;
+  if(CAMR.st=='ready'){
+    if(dRef<0.0012){CAMR.still++;if(CAMR.still>25){CAMR.ref=cur;CAMR.still=0}camStatus(botTurn?'Rzuca komputer – kamera czeka':CAMR.pend?'Sprawdź propozycję poniżej':'Gotowa – rzucaj');return}
+    CAMR.st='moving';CAMR.still=0;camStatus('Coś się zmieniło…');return}
+  if(CAMR.st=='moving'||CAMR.st=='busy'){
+    if(!settled){CAMR.still=0;return}
+    CAMR.still++;if(CAMR.still<2)return;
+    const nearEmpty=CAMR.empty&&camQuick(CAMR.empty,cur)<0.004;
+    if(CAMR.st=='busy'||dRef>0.12){
+      if(nearEmpty){CAMR.ref=cur;CAMR.old=new Uint8Array(CAMR.W*CAMR.H);CAMR.last=[];CAMR.st='ready';camStatus('Tarcza pusta – rzucaj');camDraw();return}
+      CAMR.st='busy';camStatus('Wyjmowanie lotek…');CAMR.busyT=(CAMR.busyT||0)+1;if(CAMR.busyT>15){CAMR.busyT=0;CAMR.ref=cur;CAMR.st='ready'}return}
+    const r=camAnalyze(CAMR.ref,cur,CAMR.cal,CAMR.old,CAMR.sess);
+    CAMR.ref=cur;CAMR.st='ready';CAMR.still=0;CAMR.busyT=0;
+    if(r.kind=='big'){CAMR.st='busy';camStatus('Wyjmowanie lotek…');return}
+    if(r.kind!='dart'){camStatus('Gotowa – rzucaj');return}
+    camLearn(CAMR.sess,r,CAMR.old,CAMR.W,CAMR.H);CAMR.last.push(r);camDraw();
+    if(!m||!st||st.over||botTurn)return;
+    camPropose(r);
+  }
+}
+function camPropose(r){
+  if(CAMR.pend)camAccept(CAMR.pend.code);
+  const alts=r.probs.filter(p=>p[1]>=0.08).slice(0,3);
+  CAMR.pend={code:r.code,r};const el=$('#campro');if(!el)return;el.hidden=false;
+  el.innerHTML=`<span class="mut">Kamera widzi:</span>${alts.map((p,i)=>`<button class="cpc${i?'':' main'}" data-c="${p[0]}">${dn(p[0])}<small>${Math.round(p[1]*100)}%</small></button>`).join('')}<button class="cpx" data-x="1">✕</button>${CAMR.auto?'<i class="cpt"></i>':''}`;
+  el.onclick=e=>{const b=e.target.closest('button');if(!b)return;ac();if(b.dataset.x){camCancel();return}camAccept(+b.dataset.c)};
+  clearTimeout(CAMR.timer);if(CAMR.auto)CAMR.timer=setTimeout(()=>{if(CAMR.pend)camAccept(CAMR.pend.code)},2500);
+  if(SND)tone(1175,.09,'sine',.07);
+}
+function camAccept(c){clearTimeout(CAMR.timer);CAMR.pend=null;const el=$('#campro');if(el){el.hidden=true;el.innerHTML=''}addDart(c,true)}
+function camCancel(){clearTimeout(CAMR.timer);CAMR.pend=null;const el=$('#campro');if(el){el.hidden=true;el.innerHTML=''}}
+function camDraw(){
+  const o=$('#camo'),v=$('#camv');if(!o||!v)return;const w=o.clientWidth,h=o.clientHeight;if(!w)return;const dpr=window.devicePixelRatio||1;
+  if(o.width!=Math.round(w*dpr)){o.width=Math.round(w*dpr);o.height=Math.round(h*dpr)}
+  const g=o.getContext('2d');g.setTransform(dpr*w/CAMR.W,0,0,dpr*h/CAMR.H,0,0);g.clearRect(0,0,CAMR.W,CAMR.H);
+  const cal=CAMR.calib&&CAMR.calib.pts.length<4?null:CAMR.cal;
+  if(cal){g.strokeStyle='rgba(41,182,255,.85)';g.lineWidth=1.2;
+    for(const r of[6.35,15.9,99,107,162,170]){g.beginPath();for(let k=0;k<=72;k++){const a=k/72*Math.PI*2,[x,y]=camApply(cal.Hb,r*Math.cos(a),r*Math.sin(a));k?g.lineTo(x,y):g.moveTo(x,y)}g.stroke()}
+    for(let k=0;k<20;k++){const a=(90-k*18+9)*Math.PI/180,[x1,y1]=camApply(cal.Hb,15.9*Math.cos(a),15.9*Math.sin(a)),[x2,y2]=camApply(cal.Hb,170*Math.cos(a),170*Math.sin(a));g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke()}
+    const[tx,ty]=camApply(cal.Hb,0,186);g.fillStyle='#29b6ff';g.font='bold 14px Barlow,sans-serif';g.textAlign='center';g.fillText('20',tx,ty)}
+  if(CAMR.calib){g.fillStyle='#f2c14e';CAMR.calib.pts.forEach((p,i)=>{g.beginPath();g.arc(p[0],p[1],6,0,7);g.fill();g.fillStyle='#000';g.font='bold 10px sans-serif';g.textAlign='center';g.fillText(String(i+1),p[0],p[1]+3.5);g.fillStyle='#f2c14e'})}
+  (CAMR.last||[]).forEach((r,i)=>{g.strokeStyle='#ff3b4e';g.lineWidth=2;g.beginPath();g.arc(r.tip[0],r.tip[1],5,0,7);g.stroke();g.fillStyle='#fff';g.font='bold 12px Barlow,sans-serif';g.textAlign='left';g.fillText(dn(r.code),r.tip[0]+8,r.tip[1]+4)});
+}
+/*LOGO-START*/
+// Znak Darter: uproszczona tarcza + lotka wbita w środek. viewBox 0 0 100 100.
+function lgArc(cx,cy,r0,r1,a0,a1){const f=v=>v.toFixed(2),c=Math.cos,s=Math.sin;return`M${f(cx+r0*c(a0))} ${f(cy+r0*s(a0))}L${f(cx+r1*c(a0))} ${f(cy+r1*s(a0))}A${r1} ${r1} 0 0 1 ${f(cx+r1*c(a1))} ${f(cy+r1*s(a1))}L${f(cx+r0*c(a1))} ${f(cy+r0*s(a1))}A${r0} ${r0} 0 0 0 ${f(cx+r0*c(a0))} ${f(cy+r0*s(a0))}Z`}
+function dartSVG(x,y,ang,len,o){o=o||{};const u=[Math.cos(ang),Math.sin(ang)],n=[-u[1],u[0]],P=(t,w)=>`${(x+u[0]*t*len+n[0]*w*len).toFixed(2)},${(y+u[1]*t*len+n[1]*w*len).toFixed(2)}`;const id=o.id||'d';
+  const grooves=[0.2,0.24,0.28,0.32].map(t=>`<line x1="${P(t,-0.048).split(',')[0]}" y1="${P(t,-0.048).split(',')[1]}" x2="${P(t,0.048).split(',')[0]}" y2="${P(t,0.048).split(',')[1]}" stroke="#6b5216" stroke-width="${(len*0.008).toFixed(2)}"/>`).join('');
+  return`<g>${o.shadow?`<g transform="translate(${len*0.03},${len*0.05})" opacity=".35"><polygon points="${P(0,0)} ${P(0.13,-0.015)} ${P(0.13,-0.05)} ${P(0.44,-0.05)} ${P(0.62,-0.17)} ${P(1,-0.15)} ${P(1,0.15)} ${P(0.62,0.17)} ${P(0.44,0.05)} ${P(0.13,0.05)} ${P(0.13,0.015)}" fill="#000"/></g>`:''}
+  <polygon points="${P(0,0)} ${P(0.14,-0.014)} ${P(0.14,0.014)}" fill="#d9dde0"/>
+  <polygon points="${P(0.12,-0.045)} ${P(0.16,-0.056)} ${P(0.36,-0.052)} ${P(0.4,-0.036)} ${P(0.4,0.036)} ${P(0.36,0.052)} ${P(0.16,0.056)} ${P(0.12,0.045)}" fill="url(#${id}g)"/>${grooves}
+  <polygon points="${P(0.4,-0.022)} ${P(0.62,-0.022)} ${P(0.62,0.022)} ${P(0.4,0.022)}" fill="#1d2420"/>
+  <polygon points="${P(0.6,0)} ${P(0.74,-0.15)} ${P(1,-0.17)} ${P(0.95,-0.08)} ${P(0.96,0)}" fill="${o.fl||'#ff5a66'}"/>
+  <polygon points="${P(0.6,0)} ${P(0.96,0)} ${P(0.95,0.08)} ${P(1,0.17)} ${P(0.74,0.15)}" fill="${o.fd||'#c8202f'}"/>
+  <polyline points="${P(0.6,0)} ${P(0.98,0)}" stroke="#fff" stroke-opacity=".55" stroke-width="${(len*0.012).toFixed(2)}" fill="none"/></g>`}
+function dartDefs(id){id=id||'d';return`<linearGradient id="${id}g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe08a"/><stop offset=".45" stop-color="#f2c14e"/><stop offset="1" stop-color="#9c6f1c"/></linearGradient>`}
+function logoMark(opt){opt=opt||{};const cx=43,cy=58,N=[20,1,18,4,13,6,10,15,2,17,3,19,7,16,8,11,14,9,12,5];let segs='';
+  for(let i=0;i<20;i++){const a0=(-99+i*18)*Math.PI/180+0.012,a1=a0+18*Math.PI/180-0.024,ev=i%2==0;
+    segs+=`<path d="${lgArc(cx,cy,28.5,34,a0,a1)}" fill="${ev?'#e63946':'#2fae6b'}"/><path d="${lgArc(cx,cy,8.5,28.5,a0,a1)}" fill="${ev?'#141a17':'#ece0bf'}"/><path d="${lgArc(cx,cy,17,20.6,a0,a1)}" fill="${ev?'#e63946':'#2fae6b'}"/>`}
+  const bg=opt.bg!==false;
+  return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" ${opt.size?`width="${opt.size}" height="${opt.size}"`:''}><defs>${dartDefs('lg')}<radialGradient id="lgb" cx=".3" cy=".25" r=".95"><stop offset="0" stop-color="#1d4433"/><stop offset=".55" stop-color="#0f261c"/><stop offset="1" stop-color="#07130d"/></radialGradient><radialGradient id="lgl" cx=".35" cy=".3" r=".7"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
+  ${bg?'<rect width="100" height="100" fill="url(#lgb)"/>':''}
+  <circle cx="${cx}" cy="${cy+1.6}" r="36.5" fill="#000" opacity=".4"/><circle cx="${cx}" cy="${cy}" r="36.5" fill="#0b0f0d"/>
+  ${segs}<circle cx="${cx}" cy="${cy}" r="8.5" fill="#141a17"/><circle cx="${cx}" cy="${cy}" r="5.4" fill="#2fae6b"/><circle cx="${cx}" cy="${cy}" r="2.6" fill="#e63946"/>
+  <circle cx="${cx}" cy="${cy}" r="36.5" fill="url(#lgl)"/>
+  ${dartSVG(cx,cy,-Math.PI/4,52,{id:'lg',shadow:true})}</svg>`}
+/*LOGO-END*/
+function heroSVG(){
+  let b=boardSVG(classic).replace('viewBox="-200 -200 400 400"','viewBox="-212 -262 470 470"');
+  const darts=[[-2,-122,-0.86,138,'#f2c14e','#b8862b'],[-15,-103,-0.8,138,'#ff5a66','#c8202f'],[12,-102,-0.74,138,'#4ea8de','#2a6f9c']];
+  const extra=`<defs>${dartDefs('h')}<radialGradient id="hl" cx=".32" cy=".28" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".2"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/></radialGradient><radialGradient id="hv" cx=".5" cy=".5" r=".5"><stop offset=".82" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></radialGradient></defs>
+    <circle r="199" fill="url(#hv)"/><circle r="199" fill="url(#hl)"/>${darts.map(d=>dartSVG(d[0],d[1],d[2],d[3],{id:'h',shadow:true,fl:d[4],fd:d[5]})).join('')}`;
+  return b.replace(/<\/svg>$/,extra+'</svg>');
+}
+document.querySelector('.top h1').innerHTML=`<span class="lgm">${logoMark({size:30})}</span><span>Dart<b>er</b></span>`;
 /* ---------- PLAYERS ---------- */
 function rPlayers(){
   const D=data(),C=computeAll(D.all,D.m),el=$('#v-gracze');
@@ -1245,6 +1502,7 @@ function rStats(){
     <li>Połówki: runda za 60+ <b>+10</b>, wygrana <b>+40</b></li>
     <li>Cele tygodnia: <b>+50</b> za każdy z 3 celów, <b>+100</b> za komplet. Cele dobierają się do Twojej średniej i zmieniają w każdy poniedziałek.</li>
     <li>Bob's 27: trafiona podwójna <b>+3</b>, trzy trafienia w rundzie <b>+20</b>, dograny do końca <b>+20</b></li>
+    <li>Kamera (przycisk „Kamera” w trakcie gry): telefon na statywie przy tarczy podpowiada każdą lotkę. Kalibrujesz raz, dotykając 4 punktów na tarczy. Propozycję zatwierdzasz dotknięciem albo czekasz 2,5 s, a poprawiasz ją zwykłą klawiaturą.</li>
     <li>Nauka liczenia: dobra odpowiedź <b>+2</b>, ukończona sesja <b>+15</b>, sesja bez pomyłki <b>+25</b>, rekord <b>+30</b></li>
     <li>Poziomy: Nowicjusz, Bywalec (3), Ligowiec (5), Półzawodowiec (8), Zawodowiec (11), Mistrz (15), Legenda (20)</li></ul></details></div>`;
   el.querySelectorAll('.pick [data-p]').forEach(b=>b.onclick=()=>{selP=b.dataset.p;rStats()});

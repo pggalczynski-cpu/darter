@@ -22,6 +22,8 @@ jobs:
       - run: npx cap add ios
       - run: npx capacitor-assets generate --ios --iconBackgroundColor '#0c1d16' --iconBackgroundColorDark '#0c1d16' --splashBackgroundColor '#0c1d16' --splashBackgroundColorDark '#0c1d16'
       - run: npx cap sync ios
+      - name: Zgoda na kamerę (Info.plist)
+        run: /usr/libexec/PlistBuddy -c "Add :NSCameraUsageDescription string 'Darter używa aparatu, żeby rozpoznawać lotki wbite w tarczę.'" ios/App/App/Info.plist
       - name: xcodebuild archive (bez podpisu)
         run: |
           xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release \

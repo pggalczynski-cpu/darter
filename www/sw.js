@@ -1,5 +1,5 @@
 // Darter – praca offline: zapisuje pliki aplikacji w pamięci telefonu
-const CACHE='darter-v5';
+const CACHE='darter-v8';
 const FILES=["./","index.html","manifest.webmanifest","fonts/fonts.css","icons/icon-180.png","icons/icon-192.png","icons/icon-512.png","fonts/barlow-condensed-latin-500-normal.woff2","fonts/barlow-condensed-latin-600-normal.woff2","fonts/barlow-condensed-latin-700-normal.woff2","fonts/barlow-condensed-latin-ext-500-normal.woff2","fonts/barlow-condensed-latin-ext-600-normal.woff2","fonts/barlow-condensed-latin-ext-700-normal.woff2","fonts/barlow-latin-400-normal.woff2","fonts/barlow-latin-500-normal.woff2","fonts/barlow-latin-600-normal.woff2","fonts/barlow-latin-ext-400-normal.woff2","fonts/barlow-latin-ext-500-normal.woff2","fonts/barlow-latin-ext-600-normal.woff2"];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==CACHE).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});

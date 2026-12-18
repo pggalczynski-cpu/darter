@@ -1,6 +1,6 @@
 # Darter: aplikacja na iPhone'a i Androida
 
-Darter to licznik do darta ze statystykami. Ma tryby 501/301, Cricket, Dookoła tarczy, Rozgrzewkę i Połówki, a także grę z komputerem, punkty XP i odznaki.
+Darter to licznik do darta ze statystykami. Ma tryby 501/301, Cricket, Dookoła tarczy, Rozgrzewkę, Połówki, Bob's 27 i Naukę liczenia, grę z komputerem, punkty XP, odznaki, cele tygodnia oraz rozpoznawanie lotek kamerą (beta).
 Ten folder to gotowy projekt aplikacji. Pliki instalacyjne buduje za darmo GitHub, więc na swoim komputerze nic nie musisz instalować.
 
 ## Co dostajesz
